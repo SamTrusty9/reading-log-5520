@@ -1323,7 +1323,14 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 
 
     <div class="home-section">
-      <h2 class="section-title" style="margin-bottom:6px;">Trophy Presentations</h2>
+      <h2 class="section-title" style="margin-bottom:6px;">The 2026 Playoff Bracket</h2>
+      <p class="section-sub" style="margin-bottom:16px;">Live through the playoffs &mdash; quarterfinals kick off Thursday night, and the road to the championship runs through here.</p>
+      <div id="homeLiveBracket"></div>
+    </div>
+
+
+    <div class="home-section">
+      <h2 class="section-title" style="margin-bottom:6px;">Regular Season Awards</h2>
       <p class="section-sub" style="margin-bottom:16px;">The 2026 regular-season hardware, presented before the playoff run begins.</p>
       <div id="homePresentations"></div>
     </div>
@@ -5915,5 +5922,60 @@ window.renderBracketWhosIn = function(){
 };
 setTimeout(function(){ try{ window.renderBracketWhosIn(); }catch(e){} }, 90);
 </script>
+<style>
+.lb-wrap{background:var(--card-bg,#141926);border:1px solid rgba(231,183,64,.35);border-radius:14px;padding:20px;}
+.lb-rounds{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px;align-items:start;}
+.lb-round-title{font-family:'Anton',sans-serif;letter-spacing:.06em;color:#e7b740;font-size:14px;text-transform:uppercase;margin-bottom:10px;text-align:center;}
+.lb-match{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:10px 12px;margin-bottom:12px;}
+.lb-team{display:flex;align-items:center;gap:8px;padding:5px 0;}
+.lb-seed{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#0b0d05;background:#e7b740;border-radius:4px;padding:1px 6px;font-weight:700;flex:none;}
+.lb-team-name{font-weight:600;font-size:14px;}
+.lb-mgr{color:#9aa3b2;font-size:12px;}
+.lb-vs{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6b7280;letter-spacing:.2em;padding:2px 0;}
+.lb-tbd{font-family:'IBM Plex Mono',monospace;color:#8a93a5;font-size:13px;padding:5px 0;}
+.lb-note{font-size:12px;color:#9aa3b2;text-align:center;margin-top:4px;}
+.lb-bye{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#e7b740;border:1px solid rgba(231,183,64,.5);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;}
+.lb-final{text-align:center;}
+.lb-trophy{width:170px;height:170px;object-fit:contain;margin:2px auto 6px;display:block;animation:lbPulse 2.6s ease-in-out infinite;}
+@keyframes lbPulse{0%,100%{filter:drop-shadow(0 0 14px rgba(231,183,64,.75)) drop-shadow(0 0 38px rgba(231,183,64,.4));}50%{filter:drop-shadow(0 0 24px rgba(231,183,64,1)) drop-shadow(0 0 62px rgba(231,183,64,.65));}}
+.lb-cta{display:block;margin:18px auto 0;background:#e7b740;color:#0b0d05;font-family:'Anton',sans-serif;letter-spacing:.05em;font-size:16px;border:none;border-radius:10px;padding:13px 30px;cursor:pointer;}
+.lb-cta:hover{background:#f2c94c;}
+.lb-meta{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6b7280;margin-top:10px;}
+@media (max-width:860px){.lb-rounds{grid-template-columns:1fr;}}
+</style>
+<script>
+/* ===== HOME LIVE BRACKET 2026 — final seeds; winners fill in as rounds complete ===== */
+window.renderLiveBracket = function(){
+  var host = document.getElementById('homeLiveBracket');
+  if(!host) return;
+  var imgs = window.AWARD_IMGS || {};
+  function team(seed, name, mgr, bye){
+    return '<div class="lb-team"><span class="lb-seed">' + seed + '</span><span><span class="lb-team-name">' + name + '</span>' + (bye ? '<span class="lb-bye">BYE</span>' : '') + '<br><span class="lb-mgr">' + mgr + '</span></span></div>';
+  }
+  function slot(label){ return '<div class="lb-tbd">' + label + '</div>'; }
+  function match(a, b){ return '<div class="lb-match">' + a + '<div class="lb-vs">VS</div>' + b + '</div>'; }
+  var qf = '<div><div class="lb-round-title">Quarterfinals &middot; Week 15</div>'
+    + match(team(3, 'Jacking Goff', 'Rollin Rockett'), team(6, 'Team Garff', 'Tyson Garff'))
+    + match(team(4, 'DarrynWaynePeterson', 'Jeffrey Taylor'), team(5, 'Lamb Chops', 'Chase Potter'))
+    + '</div>';
+  var sf = '<div><div class="lb-round-title">Semifinals &middot; Week 16</div>'
+    + match(team(1, 'Ascension', 'Carston Christensen', true), slot('Quarterfinal winner'))
+    + match(team(2, 'JadenSmith99', 'Kaden Smith', true), slot('Quarterfinal winner'))
+    + '<div class="lb-note">Semifinals are reseeded &mdash; the lowest remaining seed draws the top seed.</div></div>';
+  var trophy = imgs['champion_2026'] ? '<img class="lb-trophy" src="' + imgs['champion_2026'] + '" alt="2026 Championship trophy">' : '';
+  var fin = '<div><div class="lb-round-title">Championship &middot; Week 17</div><div class="lb-match lb-final">'
+    + trophy
+    + '<div class="lb-tbd" style="text-align:center;">Semifinal winner</div><div class="lb-vs">VS</div><div class="lb-tbd" style="text-align:center;">Semifinal winner</div></div>'
+    + '<div class="lb-round-title" style="margin-top:14px;">3rd-Place Game &middot; Week 17</div>'
+    + match(slot('Semifinal loser'), slot('Semifinal loser'))
+    + '</div>';
+  var n = (window.BRACKET_SUBMITTED_2026 || []).length;
+  host.innerHTML = '<div class="lb-wrap"><div class="lb-rounds">' + qf + sf + fin + '</div>'
+    + '<button class="lb-cta" onclick="showView(\'bracket-challenge\')">Enter the Bracket Challenge &rarr;</button>'
+    + '<div class="lb-meta">Picks lock Thu Dec 17 &middot; 6:15 PM MT &mdash; ' + n + ' of 12 brackets already in</div></div>';
+};
+setTimeout(function(){ try{ window.renderLiveBracket(); }catch(e){} }, 90);
+</script>
+
 </body>
 </html>
