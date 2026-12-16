@@ -5941,10 +5941,17 @@ setTimeout(function(){ try{ window.renderBracketWhosIn(); }catch(e){} }, 90);
 .lb-cta{display:block;margin:18px auto 0;background:#e7b740;color:#0b0d05;font-family:'Anton',sans-serif;letter-spacing:.05em;font-size:16px;border:none;border-radius:10px;padding:13px 30px;cursor:pointer;}
 .lb-cta:hover{background:#f2c94c;}
 .lb-meta{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6b7280;margin-top:10px;}
+.lb-spread{border-top:1px dashed rgba(231,183,64,.35);margin-top:6px;padding-top:7px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#e7b740;}
 @media (max-width:860px){.lb-rounds{grid-template-columns:1fr;}}
 </style>
 <script>
 /* ===== HOME LIVE BRACKET 2026 — final seeds; winners fill in as rounds complete ===== */
+/* PLAYOFF SPREADS — ESPN projected starter totals for the current round; refreshed by the live polls as lineups change. spread = favorite's projected margin. */
+window.PLAYOFF_SPREADS_2026 = {
+  updated: 'Wed Dec 16, 9:35 AM MT',
+  qf1: { projA: 117.27, projB: 135.96, fav: 'Team Garff', spread: 18.69 },
+  qf2: { projA: 138.30, projB: 131.04, fav: 'DarrynWaynePeterson', spread: 7.26 }
+};
 window.renderLiveBracket = function(){
   var host = document.getElementById('homeLiveBracket');
   if(!host) return;
@@ -5954,9 +5961,15 @@ window.renderLiveBracket = function(){
   }
   function slot(label){ return '<div class="lb-tbd">' + label + '</div>'; }
   function match(a, b){ return '<div class="lb-match">' + a + '<div class="lb-vs">VS</div>' + b + '</div>'; }
+  function spreadLine(key){
+    var s = (window.PLAYOFF_SPREADS_2026 || {})[key];
+    if(!s) return '';
+    return '<div class="lb-spread">ESPN proj ' + s.projA.toFixed(1) + ' &ndash; ' + s.projB.toFixed(1) + ' &middot; ' + s.fav + ' -' + s.spread.toFixed(1) + '</div>';
+  }
+  function matchS(a, b, key){ return '<div class="lb-match">' + a + '<div class="lb-vs">VS</div>' + b + spreadLine(key) + '</div>'; }
   var qf = '<div><div class="lb-round-title">Quarterfinals &middot; Week 15</div>'
-    + match(team(3, 'Jacking Goff', 'Rollin Rockett'), team(6, 'Team Garff', 'Tyson Garff'))
-    + match(team(4, 'DarrynWaynePeterson', 'Jeffrey Taylor'), team(5, 'Lamb Chops', 'Chase Potter'))
+    + matchS(team(3, 'Jacking Goff', 'Rollin Rockett'), team(6, 'Team Garff', 'Tyson Garff'), 'qf1')
+    + matchS(team(4, 'DarrynWaynePeterson', 'Jeffrey Taylor'), team(5, 'Lamb Chops', 'Chase Potter'), 'qf2')
     + '</div>';
   var sf = '<div><div class="lb-round-title">Semifinals &middot; Week 16</div>'
     + match(team(1, 'Ascension', 'Carston Christensen', true), slot('Quarterfinal winner'))
@@ -5972,7 +5985,8 @@ window.renderLiveBracket = function(){
   var n = (window.BRACKET_SUBMITTED_2026 || []).length;
   host.innerHTML = '<div class="lb-wrap"><div class="lb-rounds">' + qf + sf + fin + '</div>'
     + '<button class="lb-cta" onclick="showView(\'bracket-challenge\')">Enter the Bracket Challenge &rarr;</button>'
-    + '<div class="lb-meta">Picks lock Thu Dec 17 &middot; 6:15 PM MT &mdash; ' + n + ' of 12 brackets already in</div></div>';
+    + '<div class="lb-meta">Picks lock Thu Dec 17 &middot; 6:15 PM MT &mdash; ' + n + ' of 12 brackets already in</div>'
+    + '<div class="lb-meta">Spreads from ESPN projections &middot; updated ' + ((window.PLAYOFF_SPREADS_2026 || {}).updated || '') + ' &mdash; they move as lineups change</div></div>';
 };
 setTimeout(function(){ try{ window.renderLiveBracket(); }catch(e){} }, 90);
 </script>
