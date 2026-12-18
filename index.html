@@ -6131,8 +6131,8 @@ window.renderLiveBracket = function(){
     + '</div>';
   var n = (window.BRACKET_SUBMITTED_2026 || []).length;
   host.innerHTML = '<div class="lb-wrap"><div class="lb-rounds">' + qf + sf + fin + '</div>'
-    + '<button class="lb-cta" onclick="showView(\'bracket-challenge\')">Enter the Bracket Challenge &rarr;</button>'
-    + '<div class="lb-meta">Picks lock Thu Dec 17 &middot; 6:15 PM MT &mdash; ' + n + ' of 12 brackets already in</div>'
+    + '<button class="lb-cta" onclick="showView(\'bracket-challenge\')">See the Bracket Challenge &rarr;</button>'
+    + '<div class="lb-meta">Picks locked &middot; ' + n + ' of 12 in &mdash; consensus, every bracket &amp; the leaderboard are live</div>'
     + '<div class="lb-meta">Spreads from ESPN projections &middot; updated ' + ((window.PLAYOFF_SPREADS_2026 || {}).updated || '') + ' &mdash; they move as lineups change</div></div>';
 };
 setTimeout(function(){ try{ window.renderLiveBracket(); }catch(e){} }, 90);
