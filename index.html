@@ -6105,11 +6105,13 @@ setTimeout(function(){ try{ window.renderBracketWhosIn(); }catch(e){} }, 90);
 /* ===== HOME LIVE BRACKET 2026 — final seeds; winners fill in as rounds complete ===== */
 /* PLAYOFF SPREADS — ESPN projected starter totals for the current round; refreshed by the live polls as lineups change. spread = favorite's projected margin. */
 window.PLAYOFF_SPREADS_2026 = {
-  updated: 'Mon Dec 28, 9:25 PM MT',
+  updated: 'Mon Dec 28, 9:26 PM MT',
   qf1: { projA: 127.65, projB: 136.93, fav: 'Team Garff', spread: 9.3 },
   qf2: { projA: 140.37, projB: 131.86, fav: 'DarrynWaynePeterson', spread: 8.5 },
   sf1: { projA: 127.04, projB: 138.34, fav: 'Lamb Chops', spread: 11.3 },
-  sf2: { projA: 126.29, projB: 89.90, fav: 'JadenSmith99', spread: 36.4 }
+  sf2: { projA: 126.29, projB: 89.90, fav: 'JadenSmith99', spread: 36.4 },
+  final: { projA: 96.00, projB: 117.88, fav: 'Lamb Chops', spread: 21.9 },
+  third: { projA: 128.85, projB: 122.01, fav: 'Ascension', spread: 6.8 }
 };
 window.renderLiveBracket = function(){
   var host = document.getElementById('homeLiveBracket');
@@ -6137,9 +6139,9 @@ window.renderLiveBracket = function(){
   var trophy = imgs['champion_2026'] ? '<img class="lb-trophy" src="' + imgs['champion_2026'] + '" alt="2026 Championship trophy">' : '';
   var fin = '<div><div class="lb-round-title">Championship &middot; Week 17</div><div class="lb-match lb-final">'
     + trophy
-    + '<div class="lb-tbd" style="text-align:center;">Semifinal winner</div><div class="lb-vs">VS</div><div class="lb-tbd" style="text-align:center;">Semifinal winner</div></div>'
+    + team(3, 'Jacking Goff', 'Rollin Rockett') + '<div class="lb-vs">VS</div>' + team(5, 'Lamb Chops', 'Chase Potter') + spreadLine('final') + '</div>'
     + '<div class="lb-round-title" style="margin-top:14px;">3rd-Place Game &middot; Week 17</div>'
-    + match(slot('Semifinal loser'), slot('Semifinal loser'))
+    + matchS(team(1, 'Ascension', 'Carston Christensen'), team(2, 'JadenSmith99', 'Kaden Smith'), 'third')
     + '</div>';
   var n = (window.BRACKET_SUBMITTED_2026 || []).length;
   host.innerHTML = '<div class="lb-wrap"><div class="lb-rounds">' + qf + sf + fin + '</div>'
